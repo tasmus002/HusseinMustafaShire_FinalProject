@@ -73,7 +73,7 @@ public class Main {
                         System.out.println("Unable to analyze PDF.");
                     }
 
-                    break;1
+                    break;
 
                 case 2:
 
