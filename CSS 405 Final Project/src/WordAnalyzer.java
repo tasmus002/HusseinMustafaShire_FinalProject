@@ -5,13 +5,14 @@
  * Signed: Amal Shire
  * Date: 12/14/2026
  */
-/**
+/*
  * Author Tasnema Mustafa
  * Date: 12/14/2026
  * Class: CSS405
  * Assignment: Group Final Project
  * File Name: WordAnalyzer.java
- * Description:  Analyze a PDF file and insert the words to the Tree
+ * Description:  Analyze a PDF file and insert the words to the Tree1
+ */
 
 // imports for the class file
 import java.io.File;
