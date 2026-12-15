@@ -29,6 +29,9 @@ public class PDFAnalyzerNode {
     public String getKey() {
         return key;
     }
+    public void setKey(String newKey) {
+        key = newKey;
+    }
     public int getHeight() {
         return height;
     }
