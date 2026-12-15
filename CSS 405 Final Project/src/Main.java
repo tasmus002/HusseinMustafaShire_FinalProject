@@ -42,7 +42,9 @@ public class Main {
             // Display the main menu options
             System.out.println("\n========== MAIN MENU ==========");
             System.out.println("1. Analyze a PDF file");
-            System.out.println("2. Exit");
+            System.out.println("2. ");
+            System.out.println("3. ");
+            System.out.println("4. Exit");
             System.out.println("===============================");
 
             System.out.print("Enter your choice: ");
