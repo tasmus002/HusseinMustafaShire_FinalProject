@@ -17,6 +17,9 @@
 */ 
 public class PDFAnalyzerTree {
   private PDFAnalyzerNode root;
+  private PDFAnalyzerNode first;
+  private PDFAnalyzerNode second;
+  private PDFAnalyzerNode third;
   
     /**  
     * Method Name: insert
@@ -278,6 +281,36 @@ public class PDFAnalyzerTree {
                 node.getKey() + ":" + node.getCount()
         );
         inorder(node.getRight());
+    }
+  
+    /**  
+    * Method Name: findTopThree
+    * Description: find the three most frequent words
+    * 
+    * param: node
+    */
+    private void findTopThree(PDFAnalyzerNode node) {
+
+        if(node == null) {
+            return;
+        }
+        findTopThree(node.getLeft());
+
+        int frequency = node.getCount();
+
+        if(first == null || frequency > first.getCount()) {
+            third = second;
+            second = first;
+            first = node;
+        }
+        else if(second == null || frequency > second.getCount()) {
+            third = second;
+            second = node;
+        }
+        else if(third == null || frequency > third.getCount()) {
+            third = node;
+        }
+        findTopThree(node.getRight());
     }
 
 }
