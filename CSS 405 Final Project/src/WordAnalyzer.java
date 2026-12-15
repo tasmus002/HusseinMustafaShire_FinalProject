@@ -11,7 +11,7 @@ import org.apache.pdfbox.text.PDFTextStripper; // to help get each word from a P
 // initialize the class
 public class WordAnalyzer {
     // reading the PDF function
-    public void readPDF(String pdfFile, AVLTree tree) {
+    public void readPDF(String pdfFile, PDFAnalyzerTree tree) {
         try { // try-catch to check if the file can be read/opened
             PDDocument document = PDDocument.load(new File(pdfFile)); // creates the file object
 
