@@ -93,7 +93,6 @@ public class PDFAnalyzerTree {
             }
             PDFAnalyzerNode successor = minValueNode(node.getRight());
             node.setKey(successor.getKey());
-            node.setCount(s
             node.setRight(delete(node.getRight(), successor.getKey()));
 
             if(node.getRight() != null) {
