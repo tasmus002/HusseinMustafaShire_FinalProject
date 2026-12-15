@@ -17,8 +17,6 @@
 // imports for the class file
 
 
-
-
 import java.io.File;
 import java.io.IOException;
 import org.apache.pdfbox.Loader; // loads the PDF
@@ -54,7 +52,7 @@ public class WordAnalyzer {
     }
 }
 
-/* Sources:
+/* Referneces:
 https://www.baeldung.com/java-pdf-file-read
 https://www.geeksforgeeks.org/java/java-program-to-extract-content-from-a-pdf/
 https://blog.idrsolutions.com/working-with-pdf-files-in-java/
