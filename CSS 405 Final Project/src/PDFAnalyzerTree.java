@@ -115,7 +115,7 @@ public class PDFAnalyzerTree {
             return search(node.getLeft(), key);
         }
         else {
-            return search(node.getLeft(), key);
+            return search(node.getRight(), key);
         }
     }
   
@@ -159,11 +159,11 @@ public class PDFAnalyzerTree {
                 if(temp != null) {
                     temp.setParent((node.getParent()));
                 }
-                temp.setParent(node.getParent());
                 return temp;
             }
             PDFAnalyzerNode successor = minValueNode(node.getRight());
             node.setKey(successor.getKey());
+            node.setCount(successor.getCount());
             node.setRight(delete(node.getRight(), successor.getKey()));
 
             if(node.getRight() != null) {
@@ -206,7 +206,7 @@ public class PDFAnalyzerTree {
             node.setLeft(rotateLeft(node.getLeft()));
             return rotateRight(node);
         }
-        if(balance < -1 && node.getRight().getBalance() > 0) {
+        if(balance < -1 && node.getRight().getBalance() <= 0) {
             return rotateLeft(node);
         }
         if(balance < -1 && node.getRight().getBalance() > 0) {
@@ -235,6 +235,10 @@ public class PDFAnalyzerTree {
         x.setParent(oldParent);
         y.setParent(x);
 
+        if(T2 != null) {
+          T2.setParent(y);
+        }
+
         y.updateHeight();
         x.updateHeight();
 
@@ -254,11 +258,15 @@ public class PDFAnalyzerTree {
         PDFAnalyzerNode T2 = y.getLeft();
 
         y.setLeft(x);
-        x.setRight(y);
+        x.setRight(T2);
 
         y.setParent(oldParent);
         x.setParent(y);
 
+        if(T2 != null) {
+          T2.setParent(x);
+        }
+      
         x.updateHeight();
         y.updateHeight();
 
