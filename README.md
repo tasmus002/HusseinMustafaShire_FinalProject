@@ -12,3 +12,10 @@ Final project repository for CSS 405
 5. Pick a repository to clone/connect to Github Desktop
 6. Open the project using the external editor
 Still confused? Check out this site: https://docs.github.com/en/enterprise-cloud@latest/desktop/configuring-and-customizing-github-desktop/configuring-a-default-editor-in-github-desktop
+
+## PDFBOX
+1. Download the pdfbox-app-3.0.8.jar
+2. Open the file in IntelliJ
+3. Go to File > Project Structure
+4. Go to libraries and add the file
+5. Press 'OK' and apply
