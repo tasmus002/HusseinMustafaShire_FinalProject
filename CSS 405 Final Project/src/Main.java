@@ -36,7 +36,7 @@ public class Main {
             }
 
             switch (choice) {
-
+                // case 1 is for links remove it
                 case 1:
                     System.out.print("Enter the name of the PDF file: ");
                     String url = scanner.nextLine();
