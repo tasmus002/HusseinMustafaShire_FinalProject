@@ -320,5 +320,36 @@ public class PDFAnalyzerTree {
         }
         findTopThree(node.getRight());
     }
+  
+    /**  
+    * Method Name: reportTopThreeFrequentWords
+    * Description: display the top three words
+    * 
+    * param: none
+    */
+    public void reportTopThreeFrequentWords() {
+        first = null;
+        second = null;
+        third = null;
+
+        findTopThree(root);
+
+        System.out.println("Top Three Frequent Words:");
+
+        if (first != null) {
+            System.out.println("1. " + first.getKey() +
+                    " (" + first.getCount() + ")");
+        }
+
+        if (second != null) {
+            System.out.println("2. " + second.getKey() +
+                    " (" + second.getCount() + ")");
+        }
+
+        if (third != null) {
+            System.out.println("3. " + third.getKey() +
+                    " (" + third.getCount() + ")");
+        }
+    }
 
 }
