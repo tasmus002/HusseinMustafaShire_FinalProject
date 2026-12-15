@@ -17,25 +17,60 @@
 */ 
 public class PDFAnalyzerTree {
   private PDFAnalyzerNode root;
-
+  
+    /**  
+    * Method Name: insert
+    * Description: calls insert opearation
+    * 
+    * param: key 
+    */
     private void insert(String key) {
         root = insert(root, key, null);
         if(root != null) {
             root.setParent(null);
         }
     }
+  
+      /**  
+    * Method Name: delete
+    * Description: calls the delete opeation
+    * 
+    * param: key
+    */
     public void delete(String key) {
         root = delete(root, key);
         if(root != null) {
             root.setParent(null);
         }
     }
+  
+    /**  
+    * Method Name: search
+    * Description: calls the search method
+    * 
+    * param: key
+    */
     public boolean search(String key) {
         return search(root, key) != null;
     }
+  
+    /**  
+    * Method Name: inorder
+    * Description: call the inorder opeation
+    * 
+    * param: none
+    */
     public void inorder() {
         inorder(root);
     }
+  
+    /**  
+    * Method Name: insert
+    * Description: inserts a new node
+    * 
+    * param: node, key, parent
+    * return: newnode or node
+    */
     private PDFAnalyzerNode insert(PDFAnalyzerNode node, String key, PDFAnalyzerNode parent) {
         if(node == null) {
             PDFAnalyzerNode newNode = new PDFAnalyzerNode(key);
@@ -56,6 +91,14 @@ public class PDFAnalyzerTree {
         }
         return rebalance(node);
     }
+  
+    /**  
+    * Method Name: search
+    * Description: searches for a node
+    * 
+    * param: node, key
+    * return: node and key
+    */
     private PDFAnalyzerNode search(PDFAnalyzerNode node, String key) {
         if(node == null) {
             return null;
@@ -72,6 +115,14 @@ public class PDFAnalyzerTree {
             return search(node.getLeft(), key);
         }
     }
+  
+    /**  
+    * Method Name: delete
+    * Description: remove a node
+    * 
+    * param: node, key 
+    * return: node
+    */
     private PDFAnalyzerNode delete(PDFAnalyzerNode node, String key) {
         if(node == null) {
             return null;
@@ -118,6 +169,14 @@ public class PDFAnalyzerTree {
         }
         return rebalance(node);
     }
+  
+    /**  
+    * Method Name: miniValueNode
+    * Description: finds the smallest node to use for deletion
+    * 
+    * param: node
+    * return: current
+    */
     private PDFAnalyzerNode minValueNode(PDFAnalyzerNode node) {
         PDFAnalyzerNode current = node;
         while(current.getLeft() != null) {
@@ -125,6 +184,14 @@ public class PDFAnalyzerTree {
         }
         return current;
     }
+  
+    /**  
+    * Method Name: rebalance
+    * Description: rebalance tree when tree changes
+    * 
+    * param: node 
+    * return: node
+    */
     private PDFAnalyzerNode rebalance(PDFAnalyzerNode node) {
         node.updateHeight();
         int balance = node.getBalance();
@@ -146,6 +213,14 @@ public class PDFAnalyzerTree {
         }
         return node;
     }
+  
+    /**  
+    * Method Name: rotateRight
+    * Description: rotate the left subtree
+    * 
+    * param: y
+    * return: x
+    */
     private PDFAnalyzerNode rotateRight(PDFAnalyzerNode y) {
         PDFAnalyzerNode oldParent = y.getParent();
         PDFAnalyzerNode x = y.getLeft();
@@ -162,6 +237,14 @@ public class PDFAnalyzerTree {
 
         return x;
     }
+  
+    /**  
+    * Method Name: rotateLeft
+    * Description: rotate the right subtree
+    * 
+    * param: x
+    * return: y
+    */
     private PDFAnalyzerNode rotateLeft(PDFAnalyzerNode x) {
         PDFAnalyzerNode oldParent = x.getParent();
         PDFAnalyzerNode y = x.getRight();
@@ -178,6 +261,13 @@ public class PDFAnalyzerTree {
 
         return y;
     }
+  
+    /**  
+    * Method Name: inorder
+    * Description: sorts the word list alphabetically
+    * 
+    * param: node
+    */
     private void inorder(PDFAnalyzerNode node) {
         if(node == null) {
             return;
