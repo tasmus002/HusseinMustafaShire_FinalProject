@@ -26,18 +26,25 @@ import org.apache.pdfbox.text.PDFTextStripper; // to help get each word from a P
 // initialize the class
 public class WordAnalyzer {
     // reading the PDF function
-    public void readPDF(String pdfFile, PDFAnalyzerTree tree) {
+    public boolean readPDF(String pdfFile, PDFAnalyzerTree tree) {
+        File file = new File(pdfFile);
+
+        System.out.println("Absolute Path: " + file.getAbsolutePath());
+        System.out.println("Exists: " + file.exists());
         try { // try-catch to check if the file can be read/opened
             PDDocument document = Loader.loadPDF(new File(pdfFile)); // creates the file object
 
             // extracts the PDF into plain text for it to be read
             PDFTextStripper pdfStripper = new PDFTextStripper();
             String text = pdfStripper.getText(document);
+            System.out.println("Characters extracted: " + text.length());
 
             document.close(); // close the document after being read and stripped
 
             // splits where a number or letter/word isn't (such as spaces, punctuation, etc.)
             String[] words = text.split("[^a-zA-Z0-9]+");
+
+            System.out.println("Words found: " + words.length);
 
             // for-loop to check every word and split it, adding it to the tree
             for (String word : words) {
@@ -49,6 +56,7 @@ public class WordAnalyzer {
         } catch (IOException e) { // catch error
             System.out.println("Error reading PDF: " + e.getMessage());
         }
+        return false;
     }
 }
 

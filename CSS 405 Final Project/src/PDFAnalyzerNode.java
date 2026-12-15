@@ -23,7 +23,6 @@ public class PDFAnalyzerNode {
     private PDFAnalyzerNode left;
     private PDFAnalyzerNode right;
     private int height;
-}
 /**  
 * Method Name: PDFAnaylzerNode
 * Description: Base method/node
@@ -31,12 +30,13 @@ public class PDFAnalyzerNode {
 * param: nodeKey 
 */
   public PDFAnalyzerNode (String nodeKey) {
-        this.key = nodeKey;
-        this.parent = null;
-        this.left = null;
-        this.right = null;
-        this.height = 0;
-        this.count = 1;
+      this.key = nodeKey;
+      this.parent = null;
+      this.left = null;
+      this.right = null;
+      this.height = 0;
+      this.count = 1;
+  }
     
 /**  
 * Method Name: getBalance
