@@ -27,7 +27,7 @@ public class PDFAnalyzerTree {
     * 
     * param: key 
     */
-    private void insert(String key) {
+    public void insert(String key) {
         root = insert(root, key, null);
         if(root != null) {
             root.setParent(null);
