@@ -22,28 +22,24 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Create scanner to get user input
         Scanner scanner = new Scanner(System.in);
-
-        // Create WordAnalyzer object to read PDF files
         WordAnalyzer analyzer = new WordAnalyzer();
 
-        // Controls whether the program continues running
+        // Holds the most recently analyzed PDF (null until one is loaded)
+        PDFAnalyzerTree tree = null;
+
         boolean running = true;
 
-        // Display program title
         System.out.println("======================================");
         System.out.println("        PDF TEXT ANALYZER");
         System.out.println("======================================");
 
-        // Continue displaying the menu until the user exits
         while (running) {
 
-            // Display the main menu options
             System.out.println("\n========== MAIN MENU ==========");
             System.out.println("1. Analyze a PDF file");
-            System.out.println("2. ");
-            System.out.println("3. ");
+            System.out.println("2. Show top three most used words");
+            System.out.println("3. Show all words in alphabetical order");
             System.out.println("4. Exit");
             System.out.println("===============================");
 
@@ -51,7 +47,6 @@ public class Main {
 
             int choice;
 
-            // Check that the user enters a valid number
             try {
                 choice = Integer.parseInt(scanner.nextLine());
             } catch (NumberFormatException e) {
@@ -59,45 +54,55 @@ public class Main {
                 continue;
             }
 
-            // Perform an action based on the user's choice
             switch (choice) {
 
-                // Case 1: Read and analyze a PDF file
+                // Case 1: Read a PDF and store its words in a new tree
                 case 1:
                     System.out.print("Enter PDF file path: ");
                     String pdfPath = scanner.nextLine();
 
-                    // Create a new AVL tree to store PDF words
-                    PDFAnalyzerTree tree = new PDFAnalyzerTree();
+                    PDFAnalyzerTree newTree = new PDFAnalyzerTree();
 
                     try {
-                        // Read the PDF and insert its words into the tree
-                        analyzer.readPDF(pdfPath, tree);
-
-                        // Display the words in alphabetical order
-                        System.out.println("\n========== ANALYSIS RESULTS ==========");
-                        System.out.println("Words in alphabetical order:");
-                        tree.inorder();
-
+                        analyzer.readPDF(pdfPath, newTree);
+                        tree = newTree; // only replace the old tree if reading succeeded
+                        System.out.println("PDF analyzed successfully!");
                     } catch (Exception e) {
-                        // Display an error if the PDF cannot be analyzed
                         System.out.println("Unable to analyze PDF: " + e.getMessage());
                     }
                     break;
 
-                // Case 2: Exit the program
+                // Case 2: Top three most used words
                 case 2:
+                    if (tree == null) {
+                        System.out.println("Please analyze a PDF first (option 1).");
+                    } else {
+                        System.out.println("\n===== TOP 3 MOST USED WORDS =====");
+                        tree.reportTopThreeFrequentWords();
+                    }
+                    break;
+
+                // Case 3: All words in alphabetical order
+                case 3:
+                    if (tree == null) {
+                        System.out.println("Please analyze a PDF first (option 1).");
+                    } else {
+                        System.out.println("\n===== WORDS IN ALPHABETICAL ORDER =====");
+                        tree.inorder();
+                    }
+                    break;
+
+                // Case 4: Exit
+                case 4:
                     System.out.println("Thank you for using PDF Text Analyzer!");
                     running = false;
                     break;
 
-                // Handle choices that are not available in the menu
                 default:
-                    System.out.println("Invalid choice. Please select 1 or 2.");
+                    System.out.println("Invalid choice. Please select 1-4.");
             }
         }
 
-        // Close scanner after the program finishes
         scanner.close();
     }
 }
