@@ -25,10 +25,9 @@ public class PDFAnalyzerNode {
     private int height;
 /**  
 * Method Name: PDFAnaylzerNode
-* Description: Base node
+* Description: Base method/node
 * 
 * param: nodeKey 
-* return: null 
 */
     public PDFAnalyzerNode (String nodeKey) {
         this.key = nodeKey;
@@ -41,7 +40,7 @@ public class PDFAnalyzerNode {
     
 /**  
 * Method Name: getBalance
-* Description: Balance the right and left height
+* Description: get the balance of a tree
 * 
 * param: none 
 * return: balance by subtracting right and left height
@@ -68,35 +67,88 @@ public class PDFAnalyzerNode {
     public String getKey() {
         return key;
     }
+    
         /**  
     * Method Name: setKey
     * Description: set the key for the node
     * 
     * param: newKey 
-    * return: null 
     */
-    
     public void setKey(String newKey) {
         key = newKey;
     }
+    
+    /**  
+    * Method Name: getHeight
+    * Description: get the height of the tree
+    * 
+    * param: none
+    * return: height
+    */
     public int getHeight() {
         return height;
     }
+    
+    /**  
+    * Method Name: getCount
+    * Description: get count or frequency of word/node
+    * 
+    * param: none
+    * return: count
+    */
     public int getCount() {
         return count;
     }
+    
+    /**  
+    * Method Name: incrementCount
+    * Description: adds to the word frequency of word/node
+    * 
+    * param: none
+    * return: count++
+    */
     public void incrementCount() {
         count++;
     }
+    
+    /**  
+    * Method Name: setParent
+    * Description: set up the parent nodes
+    * 
+    * param: newParent 
+    */
     public void setParent(PDFAnalyzerNode newParent) {
         parent = newParent;
     }
+    
+    /**  
+    * Method Name: getParent
+    * Description: get the parent nodes
+    * 
+    * param: none 
+    * return: parent
+    */
     public PDFAnalyzerNode getParent() {
         return parent;
     }
+    
+    /**  
+    * Method Name: getLeft
+    * Description: get the left child node
+    * 
+    * param: none
+    * return: left
+    */
     public PDFAnalyzerNode getLeft() {
         return left;
     }
+    
+    /**  
+    * Method Name: setLeft
+    * Description: set the left child node
+    * 
+    * param: newLeftChild
+    */
     public void setLeft(PDFAnalyzerNode newLeftChild) {
         left = newLeftChild;
         if(left != null) {
@@ -104,9 +156,24 @@ public class PDFAnalyzerNode {
         }
         updateHeight();
     }
+    
+    /**  
+    * Method Name: getRight
+    * Description: get the right child node
+    * 
+    * param: none
+    * return: right
+    */
     public PDFAnalyzerNode getRight() {
         return right;
     }
+    
+    /**  
+    * Method Name: setRight
+    * Description: set the right child node
+    * 
+    * param: newRightChild
+    */
     public void setRight(PDFAnalyzerNode newRightChild) {
         right = newRightChild;
         if(right != null) {
@@ -114,6 +181,13 @@ public class PDFAnalyzerNode {
         }
         updateHeight();
     }
+
+    /**  
+    * Method Name: updateHeight
+    * Description: update the height of tree when nodes are added
+    * 
+    * param: none
+    */
     public void updateHeight() {
         int leftHeight = -1;
         if(left != null) {
