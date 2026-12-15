@@ -100,6 +100,15 @@ public class PDFAnalyzerNode {
         return count;
     }
     
+     /**  
+    * Method Name: setCount
+    * Description: set the Count
+    * 
+    * param: count
+    */
+    public void setCount(int count) {
+        this.count = count;
+    }
     /**  
     * Method Name: incrementCount
     * Description: adds to the word frequency of word/node
