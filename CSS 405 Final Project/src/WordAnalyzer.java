@@ -17,46 +17,73 @@
 // imports for the class file
 
 
+// imports for the class file
 import java.io.File;
 import java.io.IOException;
+
 import org.apache.pdfbox.Loader; // loads the PDF
 import org.apache.pdfbox.pdmodel.PDDocument; // to help read a PDF file
 import org.apache.pdfbox.text.PDFTextStripper; // to help get each word from a PDF file
 
 // initialize the class
 public class WordAnalyzer {
+
     // reading the PDF function
     public boolean readPDF(String pdfFile, PDFAnalyzerTree tree) {
-        File file = new File(pdfFile);
 
-        System.out.println("Absolute Path: " + file.getAbsolutePath());
-        System.out.println("Exists: " + file.exists());
         try { // try-catch to check if the file can be read/opened
-            PDDocument document = Loader.loadPDF(new File(pdfFile)); // creates the file object
+
+            File file = new File(pdfFile);
+
+            // debugging statements to ensure file exists
+            System.out.println("Attempting to open:");
+            System.out.println(file.getAbsolutePath());
+            System.out.println("Exists: " + file.exists());
+
+            if (!file.exists()) {
+                return false;
+            }
+
+            PDDocument document = Loader.loadPDF(file); // creates the file object
 
             // extracts the PDF into plain text for it to be read
             PDFTextStripper pdfStripper = new PDFTextStripper();
+
             String text = pdfStripper.getText(document);
-            System.out.println("Characters extracted: " + text.length());
+
+            // show how much text was extracted
+            System.out.println("Characters extracted: "
+                    + text.length());
 
             document.close(); // close the document after being read and stripped
 
-            // splits where a number or letter/word isn't (such as spaces, punctuation, etc.)
+            // splits where a number or letter/word isn't
+            // (such as spaces, punctuation, etc.)
             String[] words = text.split("[^a-zA-Z0-9]+");
 
-            System.out.println("Words found: " + words.length);
+            // display number of words found
+            System.out.println("Words found: "
+                    + words.length);
 
-            // for-loop to check every word and split it, adding it to the tree
+            // for-loop to check every word and split it,
+            // adding it to the tree
             for (String word : words) {
+
                 if (!word.isEmpty()) {
+
                     tree.insert(word.toLowerCase());
                 }
             }
 
+            return true;
+
         } catch (IOException e) { // catch error
-            System.out.println("Error reading PDF: " + e.getMessage());
+
+            System.out.println("Error reading PDF:");
+            e.printStackTrace();
+
+            return false;
         }
-        return false;
     }
 }
 

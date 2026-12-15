@@ -57,22 +57,23 @@ public class Main {
                 case 1:
 
                     System.out.print("Enter PDF file path: ");
+
                     String pdfPath = scanner.nextLine();
 
                     PDFAnalyzerTree newTree = new PDFAnalyzerTree();
 
-                    boolean success = analyzer.readPDF(pdfPath, newTree);
+                    if (analyzer.readPDF(pdfPath, newTree)) {
 
-                    if (success) {
                         tree = newTree;
 
-                        System.out.println("\nPDF analyzed successfully!");
+                        System.out.println("PDF analyzed successfully!");
                     }
                     else {
-                        System.out.println("\nUnable to analyze the PDF.");
+
+                        System.out.println("Unable to analyze PDF.");
                     }
 
-                    break;
+                    break;1
 
                 case 2:
 
