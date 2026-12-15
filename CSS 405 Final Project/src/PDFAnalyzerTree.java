@@ -1,3 +1,20 @@
+/* 
+* I certify that the Java code I am submitting is all my own work. 
+* None of the code is copied from any source or any person.  
+* I did not use AI to generate the code for my program. 
+* Signed: Amal Shire 
+* Date: 12/15/2026 
+*/ 
+/** 
+* author Amal Shire
+* Date: 12/15/2026 
+* Class: CSS405 
+* Assignment: Group Project  
+* File Name: PDFAnalyzerTree.java 
+* Description:  Set up the tree and operations
+* 
+* References: GeeksforGeeks, Assignment 4
+*/ 
 public class PDFAnalyzerTree {
   private PDFAnalyzerNode root;
 
