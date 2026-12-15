@@ -1,6 +1,17 @@
-/* Tasnema Mustafa
-File: WordAnalyzer.java
+/*
+ * I certify that the Java code I am submitting is all my own work.
+ * None of the code is copied from any source or any person.
+ * I did not use AI to generate the code for my program.
+ * Signed: Amal Shire
+ * Date: 12/14/2026
  */
+/**
+ * Author Tasnema Mustafa
+ * Date: 12/14/2026
+ * Class: CSS405
+ * Assignment: Group Final Project
+ * File Name: WordAnalyzer.java
+ * Description:  Analyze a PDF file and insert the words to the Tree
 
 // imports for the class file
 import java.io.File;
