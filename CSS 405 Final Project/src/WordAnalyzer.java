@@ -15,8 +15,13 @@
  */
 
 // imports for the class file
+
+
+
+
 import java.io.File;
 import java.io.IOException;
+import org.apache.pdfbox.Loader; // loads the PDF
 import org.apache.pdfbox.pdmodel.PDDocument; // to help read a PDF file
 import org.apache.pdfbox.text.PDFTextStripper; // to help get each word from a PDF file
 
@@ -25,7 +30,7 @@ public class WordAnalyzer {
     // reading the PDF function
     public void readPDF(String pdfFile, PDFAnalyzerTree tree) {
         try { // try-catch to check if the file can be read/opened
-            PDDocument document = PDDocument.load(new File(pdfFile)); // creates the file object
+            PDDocument document = Loader.loadPDF(new File(pdfFile)); // creates the file object
 
             // extracts the PDF into plain text for it to be read
             PDFTextStripper pdfStripper = new PDFTextStripper();
