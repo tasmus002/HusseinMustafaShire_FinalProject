@@ -23,6 +23,7 @@ public class PDFAnalyzerNode {
     private PDFAnalyzerNode left;
     private PDFAnalyzerNode right;
     private int height;
+}
 /**  
 * Method Name: PDFAnaylzerNode
 * Description: Base method/node
@@ -50,6 +51,11 @@ public class PDFAnalyzerNode {
         if(left != null) {
             leftHeight = left.height;
         }
+        int rightHeight = -1;
+        if(right != null) {
+            rightHeight = right.height;
+        }
+        return leftHeight - rightHeight;
     }
         /**  
     * Method Name: getKey
@@ -112,10 +118,6 @@ public class PDFAnalyzerNode {
     * param: none
     * return: count++
     */
-
-    public int getCount() {
-        return count;
-    }
     public void incrementCount() {
         count++;
     }
