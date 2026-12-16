@@ -15,7 +15,8 @@ Still confused? Check out this site: https://docs.github.com/en/enterprise-cloud
 
 ## PDFBOX
 1. Download the pdfbox-app-3.0.8.jar
-2. Open the file in IntelliJ
+2. Open the file in IntelliJ (or click on the file in your downloads folder and 'Open with' IntelliJ)
 3. Go to File > Project Structure
 4. Go to libraries and add the file
 5. Press 'OK' and apply
+https://pdfbox.apache.org/download.cgi
